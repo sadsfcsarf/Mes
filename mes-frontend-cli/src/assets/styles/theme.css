@@ -1,0 +1,88 @@
+:root {
+  --blue-primary: #0A66C2;
+  --blue-accent: #1F8EFA;
+  --cyan-accent: #12D6DF;
+  --bg-deep: #0B1020;
+}
+body {
+  background: #ffffff;
+  color: #1f2d3d;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.el-input__inner {
+  background: #ffffff;
+  border-color: #d0d5dd;
+  color: #1f2d3d;
+}
+.el-button--primary {
+  background-color: var(--blue-primary);
+  border-color: var(--blue-primary);
+}
+
+/* White theme details */
+.el-card {
+  background: #ffffff;
+  border: 1px solid #e6e8ef;
+  color: #1f2d3d;
+}
+.el-card__header {
+  background: #ffffff;
+  border-bottom: 1px solid #e6e8ef;
+  color: #1f2d3d;
+}
+.el-alert {
+  background-color: #ffffff;
+  border: 1px solid #fde2e2;
+  color: #7f1d1d;
+}
+.el-divider {
+  background-color: #e6e8ef;
+}
+.el-breadcrumb,
+.el-breadcrumb__item .el-breadcrumb__inner,
+.el-breadcrumb__separator {
+  color: #667085;
+}
+.el-table {
+  background: #ffffff;
+  color: #1f2d3d;
+}
+.el-table th {
+  background: #f9fafb;
+  color: #344054;
+}
+.el-table td {
+  background: #ffffff;
+}
+.section-title {
+  color: #344054;
+}
+.panel {
+  background: #ffffff;
+  border: 1px solid #e6e8ef;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+  border-radius: 8px;
+}
+
+/* Menu colors on white theme */
+.el-menu {
+  background-color: #ffffff !important;
+}
+.el-menu-item,
+.el-submenu__title {
+  color: #344054 !important;
+}
+.el-menu-item.is-active,
+.el-submenu.is-active > .el-submenu__title {
+  color: var(--blue-accent) !important;
+}
+
+/* Inputs focus */
+.el-input__inner:focus {
+  border-color: var(--blue-accent);
+}
+
+/* Links & text button */
+.el-button--text {
+  color: var(--blue-accent);
+}

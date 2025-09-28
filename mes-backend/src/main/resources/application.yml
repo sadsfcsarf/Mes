@@ -1,0 +1,77 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/mes?useSSL=false&serverTimezone=Asia/Hong_Kong&useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # HikariCP 数据库连接池配置 - 高并发优化
+    hikari:
+      # 连接池名称
+      pool-name: MES-HikariCP
+      # 最小空闲连接数
+      minimum-idle: 10
+      # 最大连接池大小
+      maximum-pool-size: 50
+      # 连接超时时间(毫秒)
+      connection-timeout: 30000
+      # 空闲连接超时时间(毫秒) - 10分钟
+      idle-timeout: 600000
+      # 连接最大生命周期(毫秒) - 30分钟
+      max-lifetime: 1800000
+      # 连接测试查询
+      connection-test-query: SELECT 1
+      # 是否自动提交
+      auto-commit: true
+      # 连接泄漏检测阈值(毫秒) - 60秒
+      leak-detection-threshold: 60000
+      # 验证连接的超时时间(毫秒)
+      validation-timeout: 5000
+  jackson:
+    time-zone: Asia/Hong_Kong
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.example.mes.domain
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  # 使用强密钥 - 生产环境应使用环境变量
+  secret: "MES-System-JWT-Secret-Key-2025-Very-Strong-Password-For-Production-Use"
+  issuer: "mes-backend"
+  # JWT令牌过期时间(分钟) - 8小时
+  expire-minutes: 480
+  # 刷新令牌过期时间(分钟) - 7天
+  refresh-expire-minutes: 10080
+  # 会话超时检查间隔(分钟)
+  session-timeout-check-minutes: 5
+
+cors:
+  allowed-origins: "http://localhost:8081,http://127.0.0.1:8081,http://localhost:5173,http://localhost:3000,file://,null"
+  allowed-methods: "GET,POST,PUT,PATCH,DELETE,OPTIONS"
+  allowed-headers: "*"
+
+logging:
+  level:
+    root: INFO
+    com.example.mes: DEBUG
+    org.apache.ibatis: DEBUG
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
